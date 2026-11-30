@@ -1,0 +1,9 @@
+Aplicación de los montículos en el algoritmo de Dijkstra
+
+El algoritmo de Dijkstra sirve para encontrar el camino más corto desde un punto de origen hasta todos los demás puntos de un grafo, siempre que los pesos de las aristas no sean negativos. Un ejemplo de la vida real es un GPS: los nodos son lugares, las aristas son calles y el peso de cada arista es la distancia o el tiempo que toma recorrerla.
+
+El algoritmo trabaja por pasos. En cada paso tiene que escoger, entre los nodos que todavía no ha terminado de revisar, el que tiene la menor distancia conocida desde el origen. Ese nodo se da por resuelto y, desde ahí, se revisan sus vecinos para ver si pasando por él se llega a ellos por un camino más corto que el que ya se conocía.
+
+Aquí es donde se usa el montículo mínimo. Los nodos pendientes se guardan en el montículo usando su distancia como clave, así que el nodo más cercano siempre queda en la cima. Para escogerlo basta con hacer eliminarMin(). Cuando se encuentra un camino más corto hacia un vecino, se hace insertar() con la nueva distancia. Puede pasar que un mismo nodo quede varias veces en el montículo con distancias distintas, pero como siempre sale primero la menor, las copias viejas simplemente se ignoran cuando salen. Por eso es útil que el montículo permita claves repetidas.
+
+La gran ventaja es la eficiencia. Sin montículo, para encontrar el nodo más cercano habría que revisar todos los nodos pendientes en cada paso, y el algoritmo tardaría O(V²), donde V es la cantidad de nodos. Con el montículo, sacar el mínimo e insertar cuestan O(log V), y el algoritmo completo queda en O((V + E) log V), donde E es la cantidad de aristas. Esto hace una gran diferencia en grafos grandes con pocas conexiones por nodo, como el mapa de calles de una ciudad.
